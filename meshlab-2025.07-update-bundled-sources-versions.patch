@@ -1,0 +1,40 @@
+diff -rupN meshlab-MeshLab-2025.07.old/src/external/libigl.cmake meshlab-MeshLab-2025.07/src/external/libigl.cmake
+--- meshlab-MeshLab-2025.07.old/src/external/libigl.cmake	2025-07-22 08:20:34.000000000 +0200
++++ meshlab-MeshLab-2025.07/src/external/libigl.cmake	2025-08-23 12:02:52.809302559 +0200
+@@ -4,7 +4,7 @@
+ 
+ option(MESHLAB_ALLOW_DOWNLOAD_SOURCE_LIBIGL "Allow download and use of LibIGL source" ON)
+ 
+-set(LIBIGL_VER 2.4.0)
++set(LIBIGL_VER 2.6.0)
+ 
+ if(MESHLAB_ALLOW_DOWNLOAD_SOURCE_LIBIGL)
+ 	set(LIBIGL_DIR "${MESHLAB_EXTERNAL_DOWNLOAD_DIR}/libigl-${LIBIGL_VER}")
+@@ -12,9 +12,9 @@ if(MESHLAB_ALLOW_DOWNLOAD_SOURCE_LIBIGL)
+ 
+ 	if (NOT EXISTS ${LIBIGL_CHECK})
+ 		set(LIBIGL_LINK
+-			https://github.com/libigl/libigl/archive/refs/tags/v${LIBIGL_VER}.zip
++			https://github.com/libigl/libigl/archive/refs/tags/v${LIBIGL_VER}.tar.gz
+ 			https://www.meshlab.net/data/libs/libigl-${LIBIGL_VER}.zip)
+-		set(LIBIGL_MD5 0b4fea5dba2117b8db85c99a39a71f83)
++		set(LIBIGL_MD5 0db636d29bfbb9bb28991fbf4c8edfa3)
+ 		download_and_unzip(
+ 			NAME "LibIGL"
+ 			LINK ${LIBIGL_LINK}
+diff -rupN meshlab-MeshLab-2025.07.old/src/external/tinygltf.cmake meshlab-MeshLab-2025.07/src/external/tinygltf.cmake
+--- meshlab-MeshLab-2025.07.old/src/external/tinygltf.cmake	2025-07-22 08:20:34.000000000 +0200
++++ meshlab-MeshLab-2025.07/src/external/tinygltf.cmake	2025-08-23 12:02:18.016667731 +0200
+@@ -10,9 +10,9 @@ if(MESHLAB_ALLOW_DOWNLOAD_SOURCE_TINYGLT
+ 
+ 	if (NOT EXISTS ${TINYGLTF_CHECK})
+ 		set(TINYGLTF_LINK
+-			https://github.com/syoyo/tinygltf/archive/refs/tags/v2.6.3.zip
+-			https://www.meshlab.net/data/libs/tinygltf-2.6.3.zip)
+-		set(TINYGLTF_MD5 f63ab0fb59e5de059d9719cc14057dc8)
++			https://github.com/syoyo/tinygltf/archive/refs/tags/v2.9.6.tar.gz
++			https://www.meshlab.net/data/libs/tinygltf-2.9.6.tar.gz)
++		set(TINYGLTF_MD5 0ff6340e4de080e9f13904aad01b8104)
+ 		download_and_unzip(
+ 			NAME "tinygltf"
+ 			LINK ${TINYGLTF_LINK}

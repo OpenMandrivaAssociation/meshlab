@@ -1,1 +1,9 @@
-addFilter("E:  non-versioned-file-in-library-package.*")
+# Rpmlint gets confused by the plugins and the internal private libraries
+addFilter("E: non-versioned-file-in-library-package")
+addFilter("E: executable-in-library-package")
+addFilter("E: invalid-soname")
+addFilter("W: no-soname")
+
+# We cannot provide what upstream does not
+addFilter("W: no-manual-page-for-binary")
+

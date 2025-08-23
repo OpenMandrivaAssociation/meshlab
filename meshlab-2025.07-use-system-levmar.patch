@@ -1,0 +1,78 @@
+diff -rupN meshlab-MeshLab-2025.07.old/src/cmake/FindLevmar.cmake meshlab-MeshLab-2025.07/src/cmake/FindLevmar.cmake
+--- meshlab-MeshLab-2025.07.old/src/cmake/FindLevmar.cmake	1970-01-01 01:00:00.000000000 +0100
++++ meshlab-MeshLab-2025.07/src/cmake/FindLevmar.cmake	2025-08-20 16:36:22.351890418 +0200
+@@ -0,0 +1,54 @@
++# - Find levmar
++# Find the levmar library
++#
++#  Levmar::Levmar - Imported target to use
++#  LEVMAR_FOUND - True if levmar was found.
++#
++# Original Author:
++# 2020 Tom Callaway <spot@fedoraproject.org>
++#
++# Based on code by:
++# Collabora, Ltd. 2019
++# 2019 Ryan Pavlik <ryan.pavlik@collabora.com> <ryan.pavlik@gmail.com>
++#
++# Distributed under the Boost Software License, Version 1.0.
++# (See accompanying file LICENSE_1_0.txt or copy at
++# http://www.boost.org/LICENSE_1_0.txt)
++#
++# SPDX-License-Identifier: BSL-1.0
++
++set(LEVMAR_ROOT_DIR
++    "${LEVMAR_ROOT_DIR}"
++       CACHE
++       PATH
++    "Directory to search for liblevmar")
++find_path(LEVMAR_INCLUDE_DIR
++    NAMES
++    levmar.h
++    PATHS
++    "${LEVMAR_ROOT_DIR}")
++find_library(LEVMAR_LIBRARY
++    NAMES levmar
++    PATHS
++    "${LEVMAR_ROOT_DIR}")
++
++include(FindPackageHandleStandardArgs)
++find_package_handle_standard_args(Levmar
++    DEFAULT_MSG
++    LEVMAR_INCLUDE_DIR
++    LEVMAR_LIBRARY)
++
++if(LEVMAR_FOUND)
++    if(NOT TARGET Levmar::Levmar)
++        add_library(Levmar::Levmar UNKNOWN IMPORTED)
++        set_target_properties(Levmar::Levmar
++            PROPERTIES
++            IMPORTED_LOCATION "${LEVMAR_LIBRARY}"
++            INTERFACE_INCLUDE_DIRECTORIES "${LEVMAR_INCLUDE_DIR}")
++    endif()
++    set(LEVMAR_INCLUDE_DIRS ${LEVMAR_INCLUDE_DIR})
++    set(LEVMAR_LIBRARIES ${LEVMAR_LIBRARY})
++    mark_as_advanced(LEVMAR_ROOT_DIR)
++endif()
++
++mark_as_advanced(LEVMAR_INCLUDE_DIR LEVMAR_LIBRARY)
+diff -rupN meshlab-MeshLab-2025.07.old/src/external/levmar.cmake meshlab-MeshLab-2025.07/src/external/levmar.cmake
+--- meshlab-MeshLab-2025.07.old/src/external/levmar.cmake	2025-07-22 08:20:34.000000000 +0200
++++ meshlab-MeshLab-2025.07/src/external/levmar.cmake	2025-08-20 16:37:39.396572828 +0200
+@@ -3,8 +3,15 @@
+ # SPDX-License-Identifier: BSL-1.0
+ 
+ option(MESHLAB_ALLOW_DOWNLOAD_SOURCE_LEVMAR "Allow download and use of levmar source" ON)
++option(MESHLAB_ALLOW_SYSTEM_LEVMAR "Allow use of system-provided levmar" ON)
+ 
+-if(MESHLAB_ALLOW_DOWNLOAD_SOURCE_LEVMAR)
++find_package(Levmar)
++
++if(MESHLAB_ALLOW_SYSTEM_LEVMAR AND TARGET Levmar::Levmar)
++        message(STATUS "- levmar - using system-provided library")
++        add_library(external-levmar INTERFACE)
++        target_link_libraries(external-levmar INTERFACE Levmar::Levmar)
++elseif(MESHLAB_ALLOW_DOWNLOAD_SOURCE_LEVMAR)
+ 	set(LEVMAR_VERSION "2.6.1")
+ 
+ 	set(LEVMAR_DIR "${MESHLAB_EXTERNAL_DOWNLOAD_DIR}/levmar-${LEVMAR_VERSION}")

@@ -1,92 +1,98 @@
-%global oname MeshLab
-%global name %(echo %oname | tr [:upper:] [:lower:])
+%define oname MeshLab
+%define name %(echo %oname | tr [:upper:] [:lower:])
 
-%global bundled_libE57Format_version	2.3.0
-%global bundled_libigl_version		2.4.0
-%global bundled_OpenCTM_version		1.0.3
-%global bundled_StructureSynth_version	1.5.1
-%global bundled_tinygltf_version	2.6.3
-%global bundled_u3d_version		1.5.1
+%define bundled_libE57Format_version	3.2.0
+%define bundled_libigl_version		2.6.0
+%define bundled_OpenCTM_version	1.0.3
+%define bundled_StructureSynth_version	1.5.1
+%define bundled_tinygltf_version	2.9.6
+%define bundled_u3d_version		1.5.1
+%define bundled_lib3mf_version		2.4.1
+%define bundled_corto_version		2025.07
+%define bundled_nexus_version		2025.05
 
 %bcond_without	system_e57
 %bcond_without	system_levmar
 
 Summary:	An open source system for processing and editing 3D triangular meshes
-Name:		meshlab
-Version:	2023.12
-Release:	3
-Group:		Graphics
+Name:	meshlab
+Version:	2025.07
+Release:	1
+Group:	Graphics
 # Bundled e57 is Boost-licensed
 # bundled glew is BSD-3-Clause
-# bundled picojson is BSD-2-Clause
-License:	GPLv2+ and BSD-2-Clause and BSD-3-Clause and Public Domain and ASL 2.0 and BSL-1.0
-URL:		https://github.com/cnr-isti-vclab/meshlab
-Source0:	https://github.com/cnr-isti-vclab/meshlab/archive/MeshLab-%{version}/%{name}-%{version}.tar.gz
+# bundled picojson is BSD-2-Clause-Patent
+License:	GPLv2+ and BSD-2-Clause-Patent and BSD-3-Clause and Public Domain and ASL 2.0 and BSL-1.0
+Url:	https://github.com/cnr-isti-vclab/meshlab
+Source0:	https://github.com/cnr-isti-vclab/meshlab/archive/%{oname}-%{version}/%{name}-%{oname}-%{version}.tar.gz
 Source100:	%{name}.rpmlintrc
 # FIXME: actually can't be build as a indipendent library
 Source1:	https://github.com/cnr-isti-vclab/vcglib/archive/%{version}/vcglib-%{version}.tar.gz
 # External projects are no more bundled into the archive
 #   libE57Format
-Source10:	https://github.com/asmaloney/libE57Format/archive/refs/tags/v%{bundled_libE57Format_version}/libE57Format-%{bundled_libE57Format_version}.zip
+Source10:	https://github.com/asmaloney/libE57Format/archive/refs/tags/v%{bundled_libE57Format_version}/libE57Format-%{bundled_libE57Format_version}.tar.gz
 #   libigl
 #   FIXME: consider packaging it separately
-Source11:	https://github.com/libigl/libigl/archive/refs/tags/v%{bundled_libigl_version}/libigl-%{bundled_libigl_version}.zip
+Source11:	https://github.com/libigl/libigl/archive/refs/tags/v%{bundled_libigl_version}/libigl-%{bundled_libigl_version}.tar.gz
 #   nexsus
 #   FIXME: consider packaging it separately
-Source12:	https://www.meshlab.net/data/libs/nexus-master.zip
+Source12:	https://www.meshlab.net/data/libs/nexus-%{bundled_nexus_version}.zip
 #   corto
 #   FIXME: consider packaging it separately
-Source13:	https://www.meshlab.net/data/libs/corto-master.zip
+Source13:	https://www.meshlab.net/data/libs/corto-%{bundled_corto_version}.zip
 #   nexsus
 #   FIXME: consider packaging it separately (but no more mantained)
 Source14:	https://www.meshlab.net/data/libs/OpenCTM-%{bundled_OpenCTM_version}-src.zip
-#   nexsus (Meshlab's fork of StructureSynth
+#   Meshlab's fork of StructureSynth
 Source15:	https://github.com/alemuntoni/StructureSynth/archive/refs/tags/%{bundled_StructureSynth_version}/StructureSynth-%{bundled_StructureSynth_version}.zip
 #   tinygltf 
 #   FIXME: meshlab requirees an old version
-Source16:	https://github.com/syoyo/tinygltf/archive/refs/tags/v%{bundled_tinygltf_version}/tinygltf-%{bundled_tinygltf_version}.zip
+Source16:	https://github.com/syoyo/tinygltf/archive/refs/tags/v%{bundled_tinygltf_version}/tinygltf-%{bundled_tinygltf_version}.tar.gz
 #   u3d
 #   FIXME: consider packaging it separately
 Source17:	https://www.meshlab.net/data/libs/u3d-%{bundled_u3d_version}.zip
+#  lib3mf
+#   FIXME: consider packaging it separately
+Source18:	https://github.com/3MFConsortium/lib3mf/releases/download/v2.4.1/lib3mf-%{bundled_lib3mf_version}-source-with-submodules.zip
 
-Patch0:		fix_clang16.patch
-Patch1:		meshlab-2023.12-fix_cmake_install_path.patch
-Patch2:		meshlab-2023.12-corto-cstdint.patch
-Patch3:		meshlab-2023.12-cmake.patch
-Patch4:		meshlab-2023.12-e57.patch
-Patch100:	meshlab-2023.12-unbundle-e57format.patch
-# (fedora)
-Patch101:	https://src.fedoraproject.org/rpms/meshlab/raw/rawhide/f/meshlab-2023.12-system-levmar.patch
-
-BuildRequires:	cmake
+Patch0:		meshlab-2025.07-fix-cmake-install-path.patch
+Patch1:		meshlab-2025.07-fix-cmake-minimum-version.patch
+Patch2:	meshlab-2025.07-use-system-e57format.patch
+Patch3:	meshlab-2025.07-use-system-levmar.patch
+Patch4:	meshlab-2025.07-add-missing-include.patch
+Patch5:	meshlab-2025.07-update-bundled-sources-versions.patch
+BuildRequires:	cmake >= 3.18
+BuildRequires:	imagemagick
 BuildRequires:	ninja
 BuildRequires:	boost-devel
+BuildRequires:	embree-devel
+BuildRequires:	gomp-devel
+BuildRequires:	qt5-qtbase-devel
 BuildRequires:	cmake(cgal)
 %if %{with system_e57}
 BuildRequires:	cmake(e57format)
 %endif
 BuildRequires:	cmake(qhull)
-BuildRequires:	gomp-devel
-BuildRequires:	imagemagick
 BuildRequires:	pkgconfig(bzip2)
 BuildRequires:	pkgconfig(eigen3)
 BuildRequires:	pkgconfig(glew)
-BuildRequires: 	pkgconfig(glu)
-BuildRequires: 	pkgconfig(gmp)
-BuildRequires: 	pkgconfig(gmpxx)
+BuildRequires: pkgconfig(glu)
+BuildRequires: pkgconfig(gmp)
+BuildRequires: pkgconfig(gmpxx)
 BuildRequires:	pkgconfig(levmar)
 BuildRequires:	pkgconfig(lib3ds)
 BuildRequires:	pkgconfig(libexif)
 BuildRequires:	pkgconfig(muparser)
 BuildRequires:	pkgconfig(mpfr)
+BuildRequires:	pkgconfig(Qt5Core)
+BuildRequires:	pkgconfig(Qt5Gui)
+BuildRequires:	pkgconfig(Qt5OpenGL)
+BuildRequires:	pkgconfig(Qt5Network)
+BuildRequires:	pkgconfig(Qt5Widgets)
+BuildRequires:	pkgconfig(Qt5Xml)
+BuildRequires:	pkgconfig(tbb)
 BuildRequires:	pkgconfig(xerces-c)
 BuildRequires:	pkgconfig(zlib)
-BuildRequires:	qt5-qtbase-devel
-#BuildRequires:	qt5-qtdeclarative
-#BuildRequires:	qt5-qtxmlpatterns
-#BuildRequires:	qt5-qtscript
-# (unpackaged)
-BuildRequires:	embree-devel
 
 %description
 MeshLab is an open source, portable, and extensible system for the processing
@@ -105,8 +111,6 @@ makes it easy to experiment with its algorithms interactively.
 %license src/external/downloads/u3d-*/COPYING
 %license resources/shaders/3Dlabs-license.txt
 %license resources/shaders/LightworkDesign-license.txt
-#license unsupported/plugins_experimental/filter_segmentation/license.txt
-#license unsupported/plugins_unsupported/filter_poisson/license.txt
 %doc README.md
 %doc docs/readme.txt
 %doc docs/privacy.txt
@@ -121,64 +125,67 @@ makes it easy to experiment with its algorithms interactively.
 #---------------------------------------------------------------------------
 
 %prep
-#autosetup -p1 -n %{name}-%{oname}-%{version} -a 10
-%setup -q -n meshlab-MeshLab-%{version} -a 1
-%patch -P 1 -p1 -b .libdirfix
-%patch -P 3 -p1 -b .cmake
+%setup -q -n %{name}-%{oname}-%{version} -a 1
+%patch -P 0 -p1 -b .libdirfix
+%patch -P 1 -p1 -b .cmake
 %if %{with system_e57}
-%patch -P 100 -p1 -b .system-e57
+%patch -P 2 -p1 -b .system-e57
 %endif
 %if %{with system_levmar}
-%patch -P 101 -p1 -b .system-levmar
+%patch -P 3 -p1 -b .system-levmar
 %endif
 
-# use vcglib from source
+# Use vcglib from our sources
 rm -fr src/vcglib
 mv vcglib-%{version} src/vcglib
 
-# fix plugin path
+# Fix plugin path
 sed -i -e 's|"lib"|"%{_lib}"|g' src/common/globals.cpp
 
-# add external sources
+# Add external sources
 pushd src/external
-mkdir -p downloads
-cd downloads
-%if ! %{with system_e57}
-unzip %{SOURCE10}
-%endif
-unzip %{SOURCE11}
-unzip %{SOURCE12}
-unzip %{SOURCE14}
-unzip %{SOURCE15}
-unzip %{SOURCE16}
-unzip %{SOURCE17}
-pushd nexus-master/src
-rm -rf corto
-unzip %{SOURCE13}
-mv corto-master corto
-popd
+	mkdir -p downloads
+	cd downloads
+	%if !%{with system_e57}
+	tar xzvf %{SOURCE10}
+	%endif
+	tar xzvf %{SOURCE11}
+	unzip %{SOURCE12}
+	unzip %{SOURCE14}
+	unzip %{SOURCE15}
+	tar xzvf %{SOURCE16}
+	unzip %{SOURCE17}
+	mkdir lib3mf-%{bundled_lib3mf_version}
+	pushd lib3mf-%{bundled_lib3mf_version}
+		unzip %{SOURCE18}
+	popd
+	pushd nexus-%{bundled_nexus_version}/src
+		rm -rf corto
+		unzip %{SOURCE13}
+		mv corto-%{bundled_corto_version} corto
+	popd
 popd
 
-# These patches need to apply after we build the bundled tree
-%patch -P 2 -p1 -b .cstdint
-%if ! %{with system_e57}
-%patch -P 4 -p1 -b .e57
-%endif
-
-# remove some bundles
+# These patches need to apply after we made the bundled source tree
+pushd src/external/downloads
+	%patch -P 4 -p1 -b .3mf
+popd
+%patch -P 5 -p1 -b .versions
 
 %if 0
+# Remove some other bundles
 rm -rf src/external/glew*
 rm -rf src/external/qhull*
-#rm -rf src/external/levmar*
 rm -rf src/external/lib3ds*
 rm -rf src/external/muparser*
 %endif
 
-# plugin path
+# Fix Plugin path
 sed -i -e 's|"lib"|"%{_lib}"|g' src/common/globals.cpp
 
+
 %build
+# With clang the build fails
 export CC=gcc
 export CXX=g++
 %global cpp_std c++17
@@ -198,6 +205,7 @@ export CMAKE_BUILD_DIR=src/build
 	-DMESHLAB_ALLOW_DOWNLOAD_SOURCE_EMBREE:BOOL=ON \
 	-DMESHLAB_ALLOW_DOWNLOAD_SOURCE_LEVMAR:BOOL=OFF \
 	-DMESHLAB_ALLOW_DOWNLOAD_SOURCE_LIB3DS:BOOL=OFF \
+	-DMESHLAB_ALLOW_DOWNLOAD_SOURCE_LIB3MF:BOOL=OFF \
 	-DMESHLAB_ALLOW_DOWNLOAD_SOURCE_LIBIGL:BOOL=ON \
 	-DMESHLAB_ALLOW_DOWNLOAD_SOURCE_MUPARSER:BOOL=OFF \
 	-DMESHLAB_ALLOW_DOWNLOAD_SOURCE_NEXUS:BOOL=ON \
@@ -224,10 +232,14 @@ export CMAKE_BUILD_DIR=src/build
 	-G Ninja
 %ninja_build
 
+
 %install
 %ninja_install -C src/build
 
-# icons
+# Drop unwanted static lib
+rm -f %{buildroot}%{_libdir}/libIDTF.a
+
+# Install more icons
 for d in 16 32 48 64 72 128 256
 do
 	install -dm 0755 %{buildroot}%{_iconsdir}/hicolor/${d}x${d}/apps/
@@ -238,7 +250,7 @@ install -dm 0755 %{buildroot}%{_datadir}/pixmaps/
 convert -background none -size "64x64"  %{name}.png \
 			%{buildroot}%{_datadir}/pixmaps/%{name}.xpm
 
-# launcher
+# Provide a launcher script
 mv %{buildroot}%{_bindir}/%{name} %{buildroot}%{_bindir}/%{name}-bin
 cat > %{buildroot}%{_bindir}/%{name} <<EOF
 #!/bin/sh

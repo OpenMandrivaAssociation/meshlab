@@ -1,0 +1,19 @@
+diff -rupN meshlab-MeshLab-2025.07.old/lib3mf-2.4.1/Source/Model/Writer/v100/NMR_ResourceDependencySorter.cpp meshlab-MeshLab-2025.07/lib3mf-2.4.1/Source/Model/Writer/v100/NMR_ResourceDependencySorter.cpp
+--- meshlab-MeshLab-2025.07.old/lib3mf-2.4.1/Source/Model/Writer/v100/NMR_ResourceDependencySorter.cpp	2025-02-26 16:12:42.000000000 +0100
++++ meshlab-MeshLab-2025.07/lib3mf-2.4.1/Source/Model/Writer/v100/NMR_ResourceDependencySorter.cpp	2025-08-23 11:54:54.978192748 +0200
+@@ -30,6 +30,8 @@ NMR_ResourcDependencySorter resolves the
+ sorting them topologically.
+ --*/
+ 
++#include <algorithm>
++
+ #include "Model/Writer/v100/NMR_ResourceDependencySorter.h"
+ 
+ #include "Common/Graph/DirectedGraph.h"
+@@ -122,4 +124,4 @@ namespace NMR
+         return m_resourceIDToIndex.at(resourceID);
+     }
+ 
+-}  // namespace NMR
+\ Manca newline alla fine del file
++}  // namespace NMR

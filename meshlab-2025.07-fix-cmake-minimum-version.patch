@@ -1,10 +1,11 @@
---- a/src/CMakeLists.txt
-+++ b/src/CMakeLists.txt
+diff -rupN meshlab-MeshLab-2025.07.old/src/CMakeLists.txt meshlab-MeshLab-2025.07/src/CMakeLists.txt
+--- meshlab-MeshLab-2025.07.old/src/CMakeLists.txt	2025-08-20 16:17:31.316498920 +0200
++++ meshlab-MeshLab-2025.07/src/CMakeLists.txt	2025-08-20 16:19:53.720412124 +0200
 @@ -2,6 +2,8 @@
  # Copyright 2019, 2021, Visual Computing Lab, ISTI - Italian National Research Council
  # SPDX-License-Identifier: BSL-1.0
  
-+cmake_minimum_required(VERSION 4.0)
++cmake_minimum_required(VERSION 3.18)
 +
  ### Dependencies
  list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
