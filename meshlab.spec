@@ -17,7 +17,7 @@
 Summary:	An open source system for processing and editing 3D triangular meshes
 Name:	meshlab
 Version:	2025.07
-Release:	1
+Release:	2
 Group:	Graphics
 # Bundled e57 is Boost-licensed
 # bundled glew is BSD-3-Clause
