@@ -64,6 +64,7 @@ Patch5:	meshlab-2025.07-update-bundled-sources-versions.patch
 BuildRequires:	cmake >= 3.18
 BuildRequires:	imagemagick
 BuildRequires:	ninja
+BuildRequires:	atomic-devel
 BuildRequires:	boost-devel
 BuildRequires:	embree-devel
 BuildRequires:	gomp-devel
